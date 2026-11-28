@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Riya's Profile</title>
+  <style>
+    :root {
+      --ink: #25304a;
+      --purple: #7457df;
+      --pink: #ff78ac;
+      --yellow: #ffd166;
+      --cream: #fffaf2;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      font-family: "Trebuchet MS", "Segoe UI", sans-serif;
+      color: var(--ink);
+      background: #f5efff;
+      padding: 32px 18px;
+    }
+
+    .card {
+      width: min(680px, 100%);
+      background: white;
+      border: 2px solid #e8def8;
+      border-radius: 20px;
+      box-shadow: 0 12px 30px rgba(92, 70, 123, 0.12);
+      overflow: hidden;
+    }
+
+    header {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      padding: 22px 26px;
+      background: #7457df;
+      color: white;
+    }
+
+    .avatar {
+      width: 68px;
+      height: 68px;
+      flex: 0 0 auto;
+      display: grid;
+      place-items: center;
+      font-size: 34px;
+      border: 3px solid white;
+      border-radius: 50%;
+      background: var(--yellow);
+    }
+
+    h1 {
+      margin: 0 0 4px;
+      font-size: clamp(28px, 6vw, 38px);
+      line-height: 1;
+    }
+
+    header p { margin: 8px 0 0; opacity: 0.92; }
+
+    main { padding: 24px 26px 26px; }
+
+    .details {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      margin-bottom: 20px;
+    }
+
+    .detail {
+      min-height: 88px;
+      padding: 14px 8px;
+      text-align: center;
+      border-radius: 12px;
+      background: var(--cream);
+      border: 1px solid #f2e7df;
+    }
+
+    .detail:nth-child(2) { background: #edf4ff; }
+    .detail:nth-child(3) { background: #edf9ef; }
+    .detail:nth-child(4) { background: #fff0f5; }
+
+    .detail strong {
+      display: block;
+      margin-top: 6px;
+      font-size: 16px;
+    }
+
+    .icon { font-size: 26px; }
+
+    .palette, .array-demo {
+      border-radius: 12px;
+      padding: 16px;
+      margin-top: 14px;
+    }
+
+    .palette {
+      background: #fff7df;
+    }
+
+    .array-demo {
+      background: #eef1fa;
+      color: var(--ink);
+    }
+
+    h2 {
+      margin: 0 0 14px;
+      font-size: 20px;
+    }
+
+    .swatches {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .swatch {
+      height: 54px;
+      min-width: 62px;
+      flex: 1;
+      display: grid;
+      place-items: center;
+      border: 2px solid rgba(37, 48, 74, 0.08);
+      border-radius: 14px;
+      font-weight: 800;
+      text-shadow: 0 1px 2px rgba(255, 255, 255, 0.7);
+    }
+
+    .status {
+      display: flex;
+      justify-content: space-between;
+      gap: 16px;
+      font-size: 15px;
+    }
+
+    .status p {
+      margin: 0;
+      flex: 1;
+      padding: 12px 14px;
+      border-radius: 12px;
+      background: white;
+      border: 1px solid #dde3f2;
+    }
+
+    @media (max-width: 620px) {
+      body { padding: 18px 12px; }
+      header { padding: 22px 20px; }
+      main { padding: 20px; }
+      .avatar { width: 68px; height: 68px; font-size: 34px; }
+      .details { grid-template-columns: repeat(2, 1fr); }
+      .status { flex-direction: column; }
+    }
+  </style>
+</head>
+<body>
+  <article class="card">
+    <header>
+      <div class="avatar" aria-hidden="true">R</div>
+      <div>
+        <h1 id="name">Riya</h1>
+        <p id="profile"></p>
+      </div>
+    </header>
+
+    <main>
+      <section class="details" aria-label="Profile details">
+        <div class="detail"><span class="icon">🎂</span><strong id="age"></strong></div>
+        <div class="detail"><span class="icon">📚</span><strong id="grade"></strong></div>
+        <div class="detail"><span class="icon">🎨</span><strong id="hobby"></strong></div>
+        <div class="detail"><span class="icon">🐾</span><strong id="pet"></strong></div>
+      </section>
+
+      <section class="palette">
+        <h2>Favourite colour</h2>
+        <div class="swatches" id="swatches"></div>
+      </section>
+
+      <section class="array-demo">
+        <h2>Colour Array Pop!</h2>
+        <div class="status">
+          <p id="before"></p>
+          <p id="after"></p>
+        </div>
+      </section>
+    </main>
+  </article>
+
+  <script>
+    var student = {
+      name: "Riya",
+      age: 12,
+      grade: 7,
+      hobby: "Drawing",
+      favSport: "Cricket",
+      pet: "Cat"
+    };
+    var colors = ["White", "Black", "Red", "Green", "Blue"];
+
+    document.getElementById("name").textContent = student.name;
+    document.getElementById("profile").textContent =
+      "Cricket enthusiast and aspiring artist";
+    document.getElementById("age").textContent = student.age + " years";
+    document.getElementById("grade").textContent = "Grade " + student.grade;
+    document.getElementById("hobby").textContent = student.hobby;
+    document.getElementById("pet").textContent = "Pet: " + student.pet;
+
+    var swatches = document.getElementById("swatches");
+    var colourStyles = {
+      White: "#ffffff",
+      Black: "#222222",
+      Red: "#ef6a6a",
+      Green: "#70c98c",
+      Blue: "#6b9df2"
+    };
+
+    colors.forEach(function (color) {
+      var chip = document.createElement("span");
+      chip.className = "swatch";
+      chip.textContent = color;
+      chip.style.background = colourStyles[color];
+      chip.style.color = color === "Black" ? "white" : "#25304a";
+      chip.style.textShadow = color === "Black" ? "none" : "0 1px 2px white";
+      swatches.appendChild(chip);
+    });
+
+    document.getElementById("before").innerHTML =
+      "<strong>Before pop:</strong><br>" +
+      colors.join("  •  ") + "<br>" + colors.length + " colours";
+    var removed = colors.pop();
+    document.getElementById("after").innerHTML =
+      "<strong>After pop:</strong><br>" +
+      colors.join("  •  ") + "<br>" + colors.length + " colours";
+
+    var favourite = document.createElement("span");
+    favourite.textContent = "My favourite: " + colors[3];
+    favourite.style.display = "block";
+    favourite.style.marginTop = "12px";
+    favourite.style.fontWeight = "800";
+    swatches.parentElement.appendChild(favourite);
+  </script>
+</body>
+</html>
